@@ -39,21 +39,29 @@ describe('launchOeqSelectionSession', () => {
         expect(submit).toHaveBeenCalledTimes(1);
     });
 
-    it('submits a whole item and an attachment once with their metadata intact', () => {
-        const {form, submit, send, launch} = setupSelectionSession();
+    it('submits the form only once when the selection arrives twice', () => {
+        const {submit, send, launch} = setupSelectionSession();
         launch();
 
         send(message);
         send(message);
 
         expect(submit).toHaveBeenCalledTimes(1);
+    });
+
+    it('submits a whole item and an attachment with their metadata intact', () => {
+        const {form, send, launch} = setupSelectionSession();
+        launch();
+
+        send(message);
+
         expect(JSON.parse(String(new FormData(form).get('tlelinks')))).toEqual(links);
     });
 
     it.each([
-        {reason: 'a message from another origin', data: message, origin: location.origin},
+        {reason: 'a message from another origin', data: message, origin: 'https://unexpected.example.com'},
         {reason: 'a message from another window', data: message, source: window},
-        {reason: 'a message that null', data: null},
+        {reason: 'a null message', data: null},
         {reason: 'another return state', data: {...message, state: 'another'}},
         {reason: 'another message type', data: {...message, type: 'other'}},
         {reason: 'another protocol version', data: {...message, version: 2}},
