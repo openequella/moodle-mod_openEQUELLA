@@ -15,7 +15,7 @@
 // along with Moodle. If not, see <http://www.gnu.org/licenses/>.
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2026082100;
+$plugin->version   = 2026121500;
 $plugin->requires  = 2024100700;    // Requires this Moodle version
 $plugin->component = 'mod_equella'; // Full name of the plugin (used for diagnostics)
-$plugin->release = '1.3.4';
+$plugin->release = '1.3.5';
